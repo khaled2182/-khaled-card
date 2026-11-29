@@ -1,0 +1,8 @@
+{
+  "name": "Khaled Hani Ali — البطاقة الشخصية الإلكترونية",
+  "description": "البطاقة الشخصية الإلكترونية لـ Khaled Hani Ali مع روابط التواصل الاجتماعي التفاعلية ورمز QR للمشاركة السريعة ونظام تحسين سرعة التحميل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
