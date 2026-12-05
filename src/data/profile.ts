@@ -1,7 +1,7 @@
 export type Language = 'ar' | 'en';
 
 export interface SocialChannel {
-  id: 'whatsapp' | 'gmail' | 'instagram' | 'tiktok';
+  id: 'whatsapp' | 'gmail' | 'instagram' | 'tiktok' | 'telegram' | 'snapchat';
   labelAr: string;
   labelEn: string;
   handle: string;
@@ -24,6 +24,11 @@ export const CARD_PROFILE = {
   instagramHandle: '@khaledhani2000',
   tiktokUrl: 'https://www.tiktok.com/@k_h_a2182',
   tiktokHandle: '@k_h_a2182',
+  telegramRaw: '01099897764',
+  telegramInternational: '+201099897764',
+  telegramUrl: 'https://t.me/+201099897764',
+  snapchatUrl: 'https://www.snapchat.com/add/wordsart?share_id=4Dd7UXQnyAs&locale=en-US',
+  snapchatHandle: 'wordsart',
 };
 
 export const SOCIAL_CHANNELS: SocialChannel[] = [
@@ -71,6 +76,28 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     actionEn: 'Open TikTok',
     accentHex: '#000000',
   },
+  {
+    id: 'telegram',
+    labelAr: 'تليجرام',
+    labelEn: 'Telegram',
+    handle: '01099897764',
+    displayValue: '01099897764',
+    href: 'https://t.me/+201099897764',
+    actionAr: 'مراسلة عبر تليجرام',
+    actionEn: 'Message on Telegram',
+    accentHex: '#229ED9',
+  },
+  {
+    id: 'snapchat',
+    labelAr: 'سناب شات',
+    labelEn: 'Snapchat',
+    handle: 'wordsart',
+    displayValue: 'snapchat.com/add/wordsart',
+    href: 'https://www.snapchat.com/add/wordsart?share_id=4Dd7UXQnyAs&locale=en-US',
+    actionAr: 'إضافة على سناب شات',
+    actionEn: 'Add on Snapchat',
+    accentHex: '#FFFC00',
+  },
 ];
 
 export function buildVCardPayload(): string {
@@ -83,6 +110,8 @@ export function buildVCardPayload(): string {
     `EMAIL;TYPE=INTERNET,PREF:${CARD_PROFILE.email}`,
     `URL:${CARD_PROFILE.instagramUrl}`,
     `URL:${CARD_PROFILE.tiktokUrl}`,
+    `URL:${CARD_PROFILE.telegramUrl}`,
+    `URL:${CARD_PROFILE.snapchatUrl}`,
     'NOTE:Digital Personal Card - Khaled Hani Ali',
     'END:VCARD',
   ].join('\r\n');
