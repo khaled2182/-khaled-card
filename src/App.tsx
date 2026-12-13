@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Check,
   Moon,
+  Nfc,
   PhoneCall,
   Sun,
   UserPlus,
@@ -13,6 +14,7 @@ import {
   SOCIAL_CHANNELS,
 } from './data/profile';
 import { SocialBrandIcon } from './components/SocialIcons';
+import { NfcShareModal } from './components/NfcShareModal';
 import {
   decodeImageFast,
   loadSpeedPrefs,
@@ -37,6 +39,7 @@ export default function App() {
   const [imgFailed, setImgFailed] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [nfcModalOpen, setNfcModalOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -71,6 +74,17 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!nfcModalOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setNfcModalOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [nfcModalOpen]);
+
   function showToast(msg: string) {
     setToastMessage(msg);
     setTimeout(() => {
@@ -89,6 +103,7 @@ export default function App() {
 
   const t = {
     saveContact: lang === 'ar' ? 'حفظ جهة الاتصال' : 'Save Contact',
+    nfcShare: lang === 'ar' ? 'مشاركة NFC' : 'NFC Share',
     quickDockTitle: lang === 'ar' ? 'التواصل السريع عبر التطبيقات' : 'Quick App Connect',
     callNow: lang === 'ar' ? 'اتصال هاتفي' : 'Call Phone',
     themeToggle: darkMode
@@ -231,7 +246,7 @@ export default function App() {
                   </a>
                 </div>
 
-                {/* Primary Card Action: Save Contact */}
+                {/* Primary Card Actions: Save Contact + NFC */}
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-4">
                   <button
                     type="button"
@@ -241,12 +256,43 @@ export default function App() {
                     <UserPlus className="w-4 h-4 shrink-0" />
                     <span>{t.saveContact}</span>
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNfcModalOpen(true)}
+                    className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800/80 hover:bg-stone-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100 text-sm font-medium flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Nfc className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+                    <span>{t.nfcShare}</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </section>
       </main>
+
+      {/* NFC Tap & Program Modal */}
+      {nfcModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.nfcShare}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setNfcModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <NfcShareModal
+              lang={lang}
+              onNotify={showToast}
+              onClose={() => setNfcModalOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Non-intrusive Toast Notification */}
       {toastMessage && (
